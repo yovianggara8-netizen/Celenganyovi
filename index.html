@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Celengan Kucing Hoki - Kustom & Aman</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--color-primary)',
+                        secondary: 'var(--color-secondary)',
+                        bgApp: 'var(--color-bg)',
+                        accentApp: 'var(--color-accent)',
+                        cardApp: 'var(--color-card)',
+                        textDark: 'var(--color-text-dark)',
+                        lightApp: 'var(--color-light-creme)'
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        lato: ['Lato', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Definisi Tema Default menggunakan CSS Variables */
+        :root {
+            --color-primary: #0B251D;     /* Warna Utama (Gelap) */
+            --color-secondary: #C5A880;   /* Warna Aksen (Emas) */
+            --color-bg: #F7F4EB;          /* Warna Latar Halaman (Krim) */
+            --color-accent: #1A3D32;      /* Warna Gelap Tambahan */
+            --color-card: #FFFFFF;        /* Warna Latar Kartu */
+            --color-text-dark: #1F2937;   /* Warna Teks Utama */
+            --color-light-creme: #EBE7DC; /* Warna Batas / Border */
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text-dark);
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Animasi Lambaian Tangan Kucing Cina */
+        @keyframes wavePaw {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-20deg); }
+        }
+        .waving-paw {
+            transform-origin: 32px 64px;
+            animation: wavePaw 1.8s ease-in-out infinite;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-secondary);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col max-w-md mx-auto shadow-2xl relative pb-20 bg-bgApp text-textDark">
+
+    <!-- HEADER DENGAN MASKOT KUCING CINA (MANEKI-NEKO) -->
+    <header class="bg-primary text-white p-5 rounded-b-3xl shadow-lg sticky top-0 z-40 transition-colors duration-300">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <!-- Maskot Kucing Keberuntungan Cina Berbasis SVG Dinamis -->
+                <div class="bg-white/10 p-1.5 rounded-2xl border border-white/20 shadow-inner">
+                    <svg viewBox="0 0 100 100" class="w-12 h-12" id="lucky-cat-svg">
+                        <!-- Telinga -->
+                        <path d="M 15 45 L 30 15 L 40 38 Z" fill="#F3F3F3" stroke="#D1D1D1" stroke-width="2"/>
+                        <path d="M 18 42 L 28 20 L 35 37 Z" fill="#FF8A8A" />
+                        <path d="M 85 45 L 70 15 L 60 38 Z" fill="#F3F3F3" stroke="#D1D1D1" stroke-width="2"/>
+                        <path d="M 82 42 L 72 20 L 65 37 Z" fill="#FF8A8A" />
+                        
+                        <!-- Kepala -->
+                        <ellipse cx="50" cy="50" rx="35" ry="30" fill="#FFFFFF" stroke="#D1D1D1" stroke-width="2"/>
+                        
+                        <!-- Pipi Merona -->
+                        <circle cx="28" cy="58" r="6" fill="#FFB7B7" opacity="0.8"/>
+                        <circle cx="72" cy="58" r="6" fill="#FFB7B7" opacity="0.8"/>
+                        
+                        <!-- Mata -->
+                        <path d="M 27 48 Q 32 43 37 48" fill="none" stroke="#2D3748" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M 63 48 Q 68 43 73 48" fill="none" stroke="#2D3748" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="32" cy="50" r="1.5" fill="#2D3748"/>
+                        <circle cx="68" cy="50" r="1.5" fill="#2D3748"/>
+                        
+                        <!-- Hidung & Mulut -->
+                        <circle cx="50" cy="53" r="2.5" fill="#FF5A5A"/>
+                        <path d="M 45 58 Q 50 62 50 58 Q 50 62 55 58" fill="none" stroke="#2D3748" stroke-width="2.5" stroke-linecap="round"/>
+                        
+                        <!-- Kumis Kucing -->
+                        <line x1="18" y1="53" x2="8" y2="52" stroke="#4A5568" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="18" y1="58" x2="6" y2="59" stroke="#4A5568" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="82" y1="53" x2="92" y2="52" stroke="#4A5568" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="82" y1="58" x2="94" y2="59" stroke="#4A5568" stroke-width="2" stroke-linecap="round"/>
+                        
+                        <!-- Kalung Collar Merah -->
+                        <path d="M 22 72 Q 50 82 78 72" fill="none" stroke="#E53E3E" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Lonceng Keberuntungan -->
+                        <circle cx="50" cy="78" r="7.5" fill="#ECC94B" stroke="#B7791F" stroke-width="1.5"/>
+                        <circle cx="50" cy="79" r="1.5" fill="#2D3748"/>
+                        <line x1="46" y1="76" x2="54" y2="76" stroke="#B7791F" stroke-width="1.5"/>
+
+                        <!-- Tangan Kiri Menggenggam Koin Keberuntungan -->
+                        <g>
+                            <!-- Koin Emas Cina (Koin Yuanbao/Hoki) -->
+                            <circle cx="75" cy="80" r="12" fill="#F6AD55" stroke="#DD6B20" stroke-width="2"/>
+                            <rect x="71" y="76" width="8" height="8" fill="#F6AD55" stroke="#DD6B20" stroke-width="2" transform="rotate(45 75 80)"/>
+                            <ellipse cx="78" cy="76" rx="6" ry="6" fill="#FFFFFF" stroke="#D1D1D1" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- Tangan Kanan Melambai (Animasi Hoki) -->
+                        <g class="waving-paw">
+                            <path d="M 20 68 Q 12 55 24 45 Q 36 55 30 68 Z" fill="#FFFFFF" stroke="#D1D1D1" stroke-width="2"/>
+                            <!-- Telapak kaki kucing merah muda -->
+                            <circle cx="23" cy="54" r="4.5" fill="#FF8A8A"/>
+                            <circle cx="17" cy="50" r="2" fill="#FF8A8A"/>
+                            <circle cx="23" cy="47" r="2" fill="#FF8A8A"/>
+                            <circle cx="29" cy="50" r="2" fill="#FF8A8A"/>
+                        </g>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold font-poppins text-white leading-tight">Celengan Kucing Hoki</h1>
+                    <p class="text-[10px] text-secondary font-poppins tracking-wider uppercase">Tarik Keberuntungan Tabunganmu</p>
+                </div>
+            </div>
+            <div class="bg-accentApp/50 px-3 py-1.5 rounded-full border border-lightApp/30 flex items-center gap-2">
+                <i class="fa-solid fa-piggy-bank text-secondary text-sm"></i>
+                <span id="header-percent" class="font-poppins font-bold text-xs text-secondary">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTAINER UTAMA (Scrollable) -->
+    <main class="flex-grow p-4 space-y-5 overflow-y-auto">
+        
+        <!-- BAGIAN 1: DASHBOARD TAB -->
+        <section id="tab-dashboard" class="space-y-4">
+            <!-- Kartu Progres Utama -->
+            <div class="bg-cardApp p-5 rounded-2xl shadow-md border border-lightApp relative overflow-hidden transition-all duration-300">
+                <div class="absolute -right-10 -bottom-10 text-lightApp/30 text-9xl pointer-events-none">
+                    <i class="fa-solid fa-gift"></i>
+                </div>
+                <h3 class="text-gray-400 text-xs font-poppins uppercase tracking-wider mb-1">Total Dana Terkumpul</h3>
+                <h2 id="dash-total" class="text-3xl font-black font-poppins text-primary mb-3">Rp 0</h2>
+                
+                <!-- Progress Bar Linier -->
+                <div class="w-full bg-lightApp rounded-full h-3.5 mb-2 overflow-hidden border border-black/5">
+                    <div id="dash-progress-bar" class="bg-gradient-to-r from-secondary to-accentApp h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="flex justify-between text-xs text-gray-500">
+                    <span id="dash-target-label" class="font-bold">Target Akhir: Rp 109.500.000</span>
+                    <span id="dash-percent-label" class="font-bold text-primary">0% Selesai</span>
+                </div>
+            </div>
+
+            <!-- Kisi Status Singkat (Grid Stats) -->
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-cardApp p-4 rounded-xl shadow-sm border border-lightApp transition-colors duration-300">
+                    <div class="text-secondary text-lg mb-1"><i class="fa-solid fa-calendar-check"></i></div>
+                    <p class="text-gray-400 text-[10px] font-poppins uppercase">Hari Terisi</p>
+                    <p id="dash-days" class="text-lg font-bold text-primary font-poppins">0 / 730 Hari</p>
+                </div>
+                <div class="bg-cardApp p-4 rounded-xl shadow-sm border border-lightApp transition-colors duration-300">
+                    <div class="text-red-500 text-lg mb-1"><i class="fa-solid fa-hourglass-half"></i></div>
+                    <p class="text-gray-400 text-[10px] font-poppins uppercase">Sisa Kekurangan</p>
+                    <p id="dash-remaining" class="text-lg font-bold text-primary font-poppins">Rp 109.5M</p>
+                </div>
+            </div>
+
+            <!-- Tombol Setor Cepat Hari Ini -->
+            <div class="bg-primary text-white p-4 rounded-xl shadow-md flex items-center justify-between transition-colors duration-300">
+                <div class="max-w-[70%]">
+                    <h4 class="font-bold font-poppins text-sm text-secondary">Pancing Uang Masuk</h4>
+                    <p class="text-[11px] text-white/70 leading-tight" id="quick-action-sub">Tandai 1 hari otomatis sebesar Rp 150.000</p>
+                </div>
+                <button onclick="quickSave()" class="bg-secondary text-primary font-bold px-4 py-2.5 rounded-lg text-xs font-poppins transition active:scale-95 shadow-md flex items-center gap-1.5 hover:opacity-90">
+                    <i class="fa-solid fa-coins"></i> Setor
+                </button>
+            </div>
+
+            <!-- Kutipan Motivasi Kucing Cina -->
+            <div class="bg-cardApp p-4 rounded-xl border border-lightApp text-xs flex items-start gap-3 transition-colors duration-300">
+                <div class="text-secondary text-lg mt-0.5"><i class="fa-solid fa-quote-left"></i></div>
+                <div>
+                    <p class="text-gray-600 italic leading-relaxed" id="motivation-text">
+                        "Kucing hoki melambaikan tangan membawa rezeki melimpah! Menyisihkan uang harian adalah modal besar bagi masa depanmu."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 2: TABUNGAN GRID TAB (TERSEMBUNYI SECARA DEFAULT) -->
+        <section id="tab-savings" class="space-y-4 hidden">
+            <!-- Selector Bulan -->
+            <div class="flex items-center justify-between bg-cardApp p-3 rounded-xl shadow-sm border border-lightApp transition-colors duration-300">
+                <span class="text-xs font-bold text-primary font-poppins uppercase">Pilih Siklus Bulan:</span>
+                <select id="month-selector" onchange="changeMonth(this.value)" class="bg-lightApp text-textDark font-poppins font-bold text-sm rounded-lg px-3 py-1.5 border border-lightApp focus:outline-none">
+                    <!-- JavaScript akan mengisi opsi bulan -->
+                </select>
+            </div>
+
+            <!-- Progress Ringkasan Bulan Ini -->
+            <div class="bg-cardApp p-3 rounded-xl text-center border border-lightApp text-xs flex justify-between items-center transition-colors duration-300">
+                <span class="text-gray-500">Keterisian Bulan Ini:</span>
+                <span id="month-summary-text" class="font-bold text-primary font-poppins">0 / 30 Hari Selesai</span>
+            </div>
+
+            <!-- Grid Kartu Hari -->
+            <div id="days-grid" class="grid grid-cols-4 gap-3">
+                <!-- JavaScript akan merender kartu hari di sini -->
+            </div>
+        </section>
+
+        <!-- BAGIAN 3: TAB PENGATURAN, TEMA, & BACKUP -->
+        <section id="tab-settings" class="space-y-4 hidden">
+            
+            <!-- CONTROLLER: SHOW/HIDE SENSITIVE SETTINGS (iOS TOGGLE) -->
+            <div class="bg-cardApp p-4 rounded-2xl shadow-sm border border-lightApp flex items-center justify-between transition-colors duration-300">
+                <div class="flex items-center gap-2.5">
+                    <div class="bg-red-100 text-red-600 p-2 rounded-xl text-sm">
+                        <i class="fa-solid fa-lock" id="lock-icon"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold font-poppins text-xs text-primary">Sembunyikan Menu Edit</h4>
+                        <p class="text-[10px] text-gray-400">Kunci setoran target & tombol hapus data</p>
+                    </div>
+                </div>
+                <!-- iOS Style Toggle Switch -->
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="settings-lock-toggle" onchange="toggleSettingsLock(this.checked)" class="sr-only peer">
+                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                </label>
+            </div>
+
+            <!-- MENU DINAMIS PENGUBAH TEMA & WARNA (Selalu terlihat) -->
+            <div class="bg-cardApp p-5 rounded-2xl shadow-md border border-lightApp space-y-4 transition-colors duration-300">
+                <h3 class="font-bold font-poppins text-base text-primary border-b border-lightApp pb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-palette text-secondary"></i> Pilih Tema Warna Aplikasi
+                </h3>
+                
+                <p class="text-[11px] text-gray-500 leading-relaxed">
+                    Ubah nuansa warna aplikasi celengan kucing hoki kamu sesuai keinginan agar kegiatan menabung terasa lebih segar dan bersemangat.
+                </p>
+
+                <!-- Swatch Pilihan Tema -->
+                <div class="grid grid-cols-2 gap-2" id="theme-swatch-container">
+                    <!-- Tema dimasukkan lewat JavaScript secara otomatis -->
+                </div>
+            </div>
+
+            <!-- PANEL SENSITIF 1: PENGATURAN TARGET NOMINAL & DURASI (Bisa Di-hide) -->
+            <div id="panel-target-settings" class="bg-cardApp p-5 rounded-2xl shadow-md border border-lightApp space-y-4 transition-all duration-300">
+                <h3 class="font-bold font-poppins text-base text-primary border-b border-lightApp pb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-secondary"></i> Atur Target & Setoran Harian
+                </h3>
+                
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 mb-1">Setoran Harian Default (Rp):</label>
+                        <input type="number" id="settings-daily" class="w-full border border-lightApp rounded-xl p-3 text-sm focus:outline-none focus:border-gold font-poppins font-bold text-textDark bg-bgApp" value="150000" placeholder="Contoh: 150000">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 mb-1">Durasi Rencana Menabung (Hari):</label>
+                        <input type="number" id="settings-days" class="w-full border border-lightApp rounded-xl p-3 text-sm focus:outline-none focus:border-gold font-poppins font-bold text-textDark bg-bgApp" value="730" placeholder="Contoh: 730">
+                        <p class="text-[10px] text-gray-400 mt-1">* 730 hari = 2 tahun, 365 hari = 1 tahun</p>
+                    </div>
+
+                    <div class="bg-lightApp/40 p-3 rounded-xl text-xs space-y-1">
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Proyeksi Target Celengan Baru:</span>
+                            <span id="settings-calc-total" class="font-bold text-primary">Rp 109.500.000</span>
+                        </div>
+                    </div>
+
+                    <button onclick="applyTargetSettings()" class="w-full bg-primary text-white font-bold py-2.5 px-4 rounded-xl text-xs font-poppins flex items-center justify-center gap-2 transition hover:opacity-95 active:scale-95 shadow-md">
+                        <i class="fa-solid fa-arrows-rotate text-secondary"></i> Terapkan & Buat Ulang Celengan
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL SENSITIF 2: MANAGEMENT BACKUP DATA (Bisa Di-hide) -->
+            <div id="panel-backup-settings" class="bg-cardApp p-5 rounded-2xl shadow-md border border-lightApp space-y-4 transition-all duration-300">
+                <h3 class="font-bold font-poppins text-base text-primary border-b border-lightApp pb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-database text-secondary"></i> Ekspor & Impor Data
+                </h3>
+                
+                <p class="text-[11px] text-gray-500 leading-relaxed">
+                    Data tersimpan aman di memori lokal browser HP kamu. Salin kode cadangan di bawah untuk dipindahkan jika ingin berganti HP atau sekadar berjaga-jaga.
+                </p>
+
+                <div class="space-y-3">
+                    <button onclick="exportData()" class="w-full bg-primary text-white font-bold py-2.5 px-4 rounded-xl text-xs font-poppins flex items-center justify-center gap-2 transition hover:opacity-95 active:scale-95">
+                        <i class="fa-solid fa-file-export text-secondary"></i> Salin Data Cadangan Ke Clipboard
+                    </button>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-gray-500">Tempelkan Kode Cadangan Pemulihan:</label>
+                        <textarea id="import-text" rows="3" class="w-full border border-lightApp rounded-lg p-2 text-xs focus:outline-none focus:border-gold font-mono bg-bgApp text-textDark" placeholder="Letakkan kode cadangan panjang di sini..."></textarea>
+                        <button onclick="importData()" class="w-full bg-secondary text-primary font-bold py-2.5 px-4 rounded-xl text-xs font-poppins flex items-center justify-center gap-2 transition hover:opacity-95 active:scale-95">
+                            <i class="fa-solid fa-file-import"></i> Pulihkan Data Sekarang
+                        </button>
+                    </div>
+
+                    <div class="pt-4 border-t border-lightApp">
+                        <button onclick="resetData()" class="w-full bg-red-100 hover:bg-red-200 text-red-600 font-bold py-2.5 px-4 rounded-xl text-xs font-poppins flex items-center justify-center gap-2 transition active:scale-95">
+                            <i class="fa-solid fa-trash-can"></i> Mulai Ulang Semua Data (Format Ulang)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER NAV (STICKY BOTTOM NAVIGATION) -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-cardApp border-t border-lightApp shadow-[0_-5px_15px_rgba(0,0,0,0.05)] rounded-t-3xl py-3 px-6 flex justify-between items-center z-40 transition-colors duration-300">
+        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="flex flex-col items-center gap-1 text-secondary">
+            <i class="fa-solid fa-chart-pie text-xl"></i>
+            <span class="text-[10px] font-bold font-poppins">Dashboard</span>
+        </button>
+        <button onclick="switchTab('savings')" id="nav-savings" class="flex flex-col items-center gap-1 text-gray-400">
+            <i class="fa-solid fa-list-check text-xl"></i>
+            <span class="text-[10px] font-bold font-poppins">Isi Celengan</span>
+        </button>
+        <button onclick="switchTab('settings')" id="nav-settings" class="flex flex-col items-center gap-1 text-gray-400">
+            <i class="fa-solid fa-gears text-xl"></i>
+            <span class="text-[10px] font-bold font-poppins">Pengaturan</span>
+        </button>
+    </nav>
+
+    <!-- MODAL EDIT DATA HARI SECARA MANUAL -->
+    <div id="editModal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-cardApp rounded-3xl w-full max-w-xs p-6 space-y-4 shadow-2xl border border-lightApp transform scale-95 transition-all">
+            <div class="flex justify-between items-center border-b border-lightApp pb-2">
+                <h3 id="modal-title" class="font-bold font-poppins text-lg text-primary">Hari Ke-0</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 mb-1">Estimasi Tanggal Setoran:</label>
+                    <p id="modal-date" class="text-sm font-bold text-primary">01 Jan 2026</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 mb-1">Status Celengan Hari Ini:</label>
+                    <div class="flex gap-2">
+                        <button onclick="setModalStatus(true)" id="btn-status-done" class="flex-1 py-2.5 rounded-xl text-xs font-bold font-poppins text-center transition flex items-center justify-center gap-1 border">
+                            <i class="fa-solid fa-circle-check"></i> Sudah Nabung
+                        </button>
+                        <button onclick="setModalStatus(false)" id="btn-status-pending" class="flex-1 py-2.5 rounded-xl text-xs font-bold font-poppins text-center transition flex items-center justify-center gap-1 border">
+                            <i class="fa-solid fa-circle-xmark"></i> Kosong
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 mb-1">Jumlah Uang Disetor (Rp):</label>
+                    <input type="number" id="modal-amount-input" class="w-full border border-lightApp rounded-xl p-3 text-sm focus:outline-none focus:border-gold font-poppins font-bold text-textDark bg-bgApp" placeholder="Contoh: 150000">
+                </div>
+            </div>
+
+            <div class="pt-2 flex gap-2">
+                <button onclick="closeModal()" class="flex-1 bg-lightApp text-textDark font-bold py-2.5 rounded-xl text-xs font-poppins transition hover:opacity-80">
+                    Batal
+                </button>
+                <button onclick="saveModalChanges()" class="flex-1 bg-primary text-white font-bold py-2.5 rounded-xl text-xs font-poppins transition hover:opacity-90">
+                    Simpan Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CONFIRM / ALERT KUSTOM (MENGGANTIKAN ALERT BROWSER) -->
+    <div id="custom-dialog" class="fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4 hidden">
+        <div class="bg-cardApp rounded-3xl w-full max-w-xs p-6 space-y-4 shadow-2xl border border-lightApp transform scale-95 transition-all">
+            <h3 id="dialog-title" class="font-bold font-poppins text-lg text-primary">Pemberitahuan</h3>
+            <p id="dialog-message" class="text-sm text-gray-600 leading-relaxed"></p>
+            <div class="flex gap-2 pt-2">
+                <button id="dialog-cancel-btn" class="flex-1 bg-lightApp text-textDark font-bold py-2.5 rounded-xl text-xs font-poppins transition">Batal</button>
+                <button id="dialog-confirm-btn" class="flex-1 bg-primary text-white font-bold py-2.5 rounded-xl text-xs font-poppins transition">Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-primary text-secondary border border-lightApp/20 text-xs font-bold font-poppins py-3 px-5 rounded-full shadow-lg z-50 flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300">
+        <i class="fa-solid fa-check-circle"></i> <span id="toast-message">Data berhasil diperbarui!</span>
+    </div>
+
+    <!-- SCRIPT UTAMA & LOGIKA JAVASCRIPT -->
+    <script>
+        // Data Struktur Pilihan Tema Warna
+        const PRESET_THEMES = [
+            {
+                id: 'forest',
+                name: 'Classic Forest (Keberuntungan Hijau)',
+                primary: '#0B251D',
+                secondary: '#C5A880',
+                bg: '#F7F4EB',
+                accent: '#1A3D32',
+                light: '#EBE7DC',
+                card: '#FFFFFF',
+                textDark: '#1F2937'
+            },
+            {
+                id: 'imperial_red',
+                name: 'Imperial Red (Angpao Merah)',
+                primary: '#800000',
+                secondary: '#FFD700',
+                bg: '#FFF5F5',
+                accent: '#A52A2A',
+                light: '#FFD3D3',
+                card: '#FFFFFF',
+                textDark: '#2D3748'
+            },
+            {
+                id: 'sapphire_gold',
+                name: 'Sapphire Gold (Biru Ningrat)',
+                primary: '#1A365D',
+                secondary: '#ECC94B',
+                bg: '#F7FAFC',
+                accent: '#2B6CB0',
+                light: '#E2E8F0',
+                card: '#FFFFFF',
+                textDark: '#1A202C'
+            },
+            {
+                id: 'sakura_bloom',
+                name: 'Sakura Pink (Merah Muda Hoki)',
+                primary: '#85144b',
+                secondary: '#F8BBD0',
+                bg: '#FFF0F5',
+                accent: '#9C27B0',
+                light: '#F8BBD0',
+                card: '#FFFFFF',
+                textDark: '#3A2232'
+            },
+            {
+                id: 'midnight',
+                name: 'Midnight Dark (Mode Ramah Mata)',
+                primary: '#1A1A24',
+                secondary: '#FFA000',
+                bg: '#121216',
+                accent: '#252538',
+                light: '#2D2D3F',
+                card: '#1E1E2A',
+                textDark: '#E2E8F0'
+            }
+        ];
+
+        // Kunci Storage
+        const CONFIG_KEY = 'celengan_kustom_config_v4';
+        const STORAGE_KEY = 'celengan_kustom_data_v4';
+        const THEME_KEY = 'celengan_kustom_theme_v4';
+        const LOCK_KEY = 'celengan_settings_lock_v4';
+
+        // Konfigurasi Default
+        let appConfig = {
+            dailySaving: 150000,
+            totalDays: 730,
+            targetAmount: 109500000,
+            startDate: null
+        };
+
+        let savingsData = [];
+        let currentMonth = 1;
+        let activeEditingDayIndex = null;
+        let activeModalStatus = false;
+        let activeThemeId = 'forest';
+        let isSettingsLocked = false;
+        
+        let isLocalStorageAvailable = true;
+        try {
+            localStorage.setItem('__test', '1');
+            localStorage.removeItem('__test');
+        } catch (e) {
+            isLocalStorageAvailable = false;
+        }
+
+        const baseDate = new Date();
+
+        // 1. MODAL DIALOG KUSTOM (MENGANTIKAN ALERT / CONFIRM BROWSER)
+        function showCustomConfirm(title, message, onConfirm) {
+            const dialog = document.getElementById('custom-dialog');
+            document.getElementById('dialog-title').innerText = title;
+            document.getElementById('dialog-message').innerText = message;
+            
+            const cancelBtn = document.getElementById('dialog-cancel-btn');
+            const confirmBtn = document.getElementById('dialog-confirm-btn');
+            
+            cancelBtn.classList.remove('hidden');
+            dialog.classList.remove('hidden');
+            
+            confirmBtn.onclick = () => {
+                dialog.classList.add('hidden');
+                if (onConfirm) onConfirm();
+            };
+            cancelBtn.onclick = () => {
+                dialog.classList.add('hidden');
+            };
+        }
+
+        function showCustomAlert(title, message, onOk) {
+            const dialog = document.getElementById('custom-dialog');
+            document.getElementById('dialog-title').innerText = title;
+            document.getElementById('dialog-message').innerText = message;
+            
+            const cancelBtn = document.getElementById('dialog-cancel-btn');
+            const confirmBtn = document.getElementById('dialog-confirm-btn');
+            
+            cancelBtn.classList.add('hidden');
+            dialog.classList.remove('hidden');
+            
+            confirmBtn.onclick = () => {
+                dialog.classList.add('hidden');
+                if (onOk) onOk();
+            };
+        }
+
+        // 2. MANAGEMENT TEMA WARNA DINAMIS
+        function applyTheme(themeId) {
+            const selectedTheme = PRESET_THEMES.find(t => t.id === themeId) || PRESET_THEMES[0];
+            activeThemeId = selectedTheme.id;
+
+            // Injeksi variabel CSS ke root dokumen
+            const root = document.documentElement;
+            root.style.setProperty('--color-primary', selectedTheme.primary);
+            root.style.setProperty('--color-secondary', selectedTheme.secondary);
+            root.style.setProperty('--color-bg', selectedTheme.bg);
+            root.style.setProperty('--color-accent', selectedTheme.accent);
+            root.style.setProperty('--color-card', selectedTheme.card);
+            root.style.setProperty('--color-text-dark', selectedTheme.textDark);
+            root.style.setProperty('--color-light-creme', selectedTheme.light);
+
+            if (isLocalStorageAvailable) {
+                localStorage.setItem(THEME_KEY, themeId);
+            }
+
+            // Update UI warna pada komponen
+            updateThemeSwatchesUI();
+            updateUI();
+            renderDaysGrid();
+        }
+
+        function buildThemeSwatches() {
+            const container = document.getElementById('theme-swatch-container');
+            container.innerHTML = '';
+
+            PRESET_THEMES.forEach(t => {
+                const swatch = document.createElement('button');
+                swatch.onclick = () => applyTheme(t.id);
+                swatch.id = `swatch-${t.id}`;
+                swatch.className = "p-3 rounded-2xl border flex flex-col items-center gap-2 transition active:scale-95 shadow-sm text-center text-xs font-semibold font-poppins bg-cardApp";
+                
+                swatch.innerHTML = `
+                    <div class="flex gap-1.5 justify-center items-center">
+                        <span class="w-4 h-4 rounded-full" style="background-color: ${t.primary}"></span>
+                        <span class="w-4 h-4 rounded-full" style="background-color: ${t.secondary}"></span>
+                        <span class="w-4 h-4 rounded-full" style="background-color: ${t.bg}"></span>
+                    </div>
+                    <span class="text-[11px] block text-gray-700">${t.name.split(' (')[0]}</span>
+                `;
+                container.appendChild(swatch);
+            });
+        }
+
+        function updateThemeSwatchesUI() {
+            PRESET_THEMES.forEach(t => {
+                const swatch = document.getElementById(`swatch-${t.id}`);
+                if (swatch) {
+                    if (t.id === activeThemeId) {
+                        swatch.className = "p-3 rounded-2xl border-2 border-primary text-center text-xs font-semibold font-poppins bg-cardApp ring-2 ring-gold/20 scale-105 transition-all";
+                    } else {
+                        swatch.className = "p-3 rounded-2xl border-lightApp text-center text-xs font-semibold font-poppins bg-cardApp hover:border-secondary/30 transition-all";
+                    }
+                }
+            });
+        }
+
+        // 3. SHOW / HIDE SENSITIVE PANEL (iOS TOGGLE LOGIC)
+        function toggleSettingsLock(shouldLock, isInit = false) {
+            isSettingsLocked = shouldLock;
+            if (isLocalStorageAvailable) {
+                localStorage.setItem(LOCK_KEY, shouldLock ? '1' : '0');
+            }
+
+            const panelTarget = document.getElementById('panel-target-settings');
+            const panelBackup = document.getElementById('panel-backup-settings');
+            const lockIcon = document.getElementById('lock-icon');
+
+            if (shouldLock) {
+                panelTarget.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+                panelBackup.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+                lockIcon.className = "fa-solid fa-lock text-red-600";
+                if (!isInit) showToast("Pengaturan sensitif telah disembunyikan!");
+            } else {
+                panelTarget.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+                panelBackup.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+                lockIcon.className = "fa-solid fa-lock-open text-emerald-600";
+                if (!isInit) showToast("Pengaturan sensitif ditampilkan!");
+            }
+        }
+
+        function loadLockState() {
+            let savedLock = false;
+            if (isLocalStorageAvailable) {
+                savedLock = localStorage.getItem(LOCK_KEY) === '1';
+            }
+            isSettingsLocked = savedLock;
+            document.getElementById('settings-lock-toggle').checked = savedLock;
+            toggleSettingsLock(savedLock, true); // Silent toast saat startup
+        }
+
+        // 4. LOGIKA DAN STATE PENGATURAN TARGET
+        window.addEventListener('DOMContentLoaded', () => {
+            buildThemeSwatches();
+            
+            // Muat tema yang tersimpan jika ada
+            let savedTheme = 'forest';
+            if (isLocalStorageAvailable) {
+                savedTheme = localStorage.getItem(THEME_KEY) || 'forest';
+            }
+            applyTheme(savedTheme);
+
+            loadConfig();
+            loadOrCreateData();
+            buildMonthSelector();
+            updateUI();
+            renderDaysGrid();
+            loadLockState(); // Memulihkan status kunci/sembunyi
+            
+            document.getElementById('settings-daily').addEventListener('input', updateEstimatedTotal);
+            document.getElementById('settings-days').addEventListener('input', updateEstimatedTotal);
+        });
+
+        function loadConfig() {
+            if (isLocalStorageAvailable) {
+                const rawConfig = localStorage.getItem(CONFIG_KEY);
+                if (rawConfig) {
+                    try {
+                        appConfig = JSON.parse(rawConfig);
+                        document.getElementById('settings-daily').value = appConfig.dailySaving;
+                        document.getElementById('settings-days').value = appConfig.totalDays;
+                    } catch(e) {}
+                }
+            }
+            updateEstimatedTotal();
+        }
+
+        function updateEstimatedTotal() {
+            const daily = parseInt(document.getElementById('settings-daily').value) || 0;
+            const days = parseInt(document.getElementById('settings-days').value) || 0;
+            const estTotal = daily * days;
+            document.getElementById('settings-calc-total').innerText = formatRupiah(estTotal);
+        }
+
+        function loadOrCreateData() {
+            let rawData = null;
+            if (isLocalStorageAvailable) {
+                rawData = localStorage.getItem(STORAGE_KEY);
+            }
+            
+            if (rawData) {
+                try {
+                    savingsData = JSON.parse(rawData);
+                    if (savingsData.length !== appConfig.totalDays) {
+                        adjustDataSize();
+                    }
+                } catch(e) {
+                    generateNewData();
+                }
+            } else {
+                generateNewData();
+            }
+        }
+
+        function generateNewData() {
+            savingsData = [];
+            
+            // Buat tanggal rencana awal yang stabil
+            if (!appConfig.startDate) {
+                appConfig.startDate = new Date().toISOString();
+                if (isLocalStorageAvailable) {
+                    localStorage.setItem(CONFIG_KEY, JSON.stringify(appConfig));
+                }
+            }
+            
+            const start = new Date(appConfig.startDate);
+            
+            for (let i = 1; i <= appConfig.totalDays; i++) {
+                const targetDate = new Date(start);
+                targetDate.setDate(start.getDate() + (i - 1));
+                const dayName = targetDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+                savingsData.push({
+                    day: i,
+                    date: dayName,
+                    targetAmount: appConfig.dailySaving,
+                    savedAmount: 0,
+                    status: false
+                });
+            }
+            saveToStorage();
+        }
+
+        function adjustDataSize() {
+            const currentSize = savingsData.length;
+            const targetSize = appConfig.totalDays;
+            
+            if (!appConfig.startDate) {
+                appConfig.startDate = new Date().toISOString();
+                if (isLocalStorageAvailable) {
+                    localStorage.setItem(CONFIG_KEY, JSON.stringify(appConfig));
+                }
+            }
+            
+            const start = new Date(appConfig.startDate);
+
+            if (currentSize < targetSize) {
+                for (let i = currentSize + 1; i <= targetSize; i++) {
+                    const targetDate = new Date(start);
+                    targetDate.setDate(start.getDate() + (i - 1));
+                    const dayName = targetDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+                    savingsData.push({
+                        day: i,
+                        date: dayName,
+                        targetAmount: appConfig.dailySaving,
+                        savedAmount: 0,
+                        status: false
+                    });
+                }
+            } else if (currentSize > targetSize) {
+                savingsData = savingsData.slice(0, targetSize);
+            }
+            
+            savingsData.forEach(day => {
+                if (!day.status) {
+                    day.targetAmount = appConfig.dailySaving;
+                }
+            });
+
+            saveToStorage();
+        }
+
+        function saveToStorage() {
+            if (isLocalStorageAvailable) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(savingsData));
+            }
+        }
+
+        // 5. NAVIGASI TAB
+        function switchTab(tabId) {
+            document.getElementById('tab-dashboard').classList.add('hidden');
+            document.getElementById('tab-savings').classList.add('hidden');
+            document.getElementById('tab-settings').classList.add('hidden');
+
+            document.getElementById('nav-dashboard').className = "flex flex-col items-center gap-1 text-gray-400";
+            document.getElementById('nav-savings').className = "flex flex-col items-center gap-1 text-gray-400";
+            document.getElementById('nav-settings').className = "flex flex-col items-center gap-1 text-gray-400";
+
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            document.getElementById(`nav-${tabId}`).className = "flex flex-col items-center gap-1 text-secondary";
+
+            if (tabId === 'savings') {
+                renderDaysGrid();
+            }
+        }
+
+        // 6. UPDATE PROGRES & UI
+        function updateUI() {
+            let totalSaved = 0;
+            let daysCompleted = 0;
+            let totalPlannedTarget = 0;
+
+            savingsData.forEach(day => {
+                totalSaved += Number(day.savedAmount || 0);
+                totalPlannedTarget += Number(day.status ? day.savedAmount : day.targetAmount);
+                if (day.status) {
+                    daysCompleted++;
+                }
+            });
+
+            const targetCalculated = totalPlannedTarget > 0 ? totalPlannedTarget : appConfig.targetAmount;
+            const progressPercent = Math.min(100, Math.round((totalSaved / targetCalculated) * 100));
+            const remainingAmount = Math.max(0, targetCalculated - totalSaved);
+
+            document.getElementById('header-percent').innerText = `${progressPercent}%`;
+            document.getElementById('dash-total').innerText = formatRupiah(totalSaved);
+            document.getElementById('dash-progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('dash-percent-label').innerText = `${progressPercent}% Selesai`;
+            document.getElementById('dash-days').innerText = `${daysCompleted} / ${appConfig.totalDays} Hari`;
+            document.getElementById('dash-remaining').innerText = formatRupiah(remainingAmount);
+            document.getElementById('dash-target-label').innerText = `Target Akhir: ${formatRupiah(targetCalculated)}`;
+            
+            document.getElementById('quick-action-sub').innerText = `Tandai 1 hari otomatis sebesar ${formatRupiah(appConfig.dailySaving)}`;
+        }
+
+        // 7. SETORAN OTOMATIS CEPAT
+        function quickSave() {
+            const nextDay = savingsData.find(day => !day.status);
+            if (nextDay) {
+                nextDay.status = true;
+                nextDay.savedAmount = appConfig.dailySaving;
+                saveToStorage();
+                updateUI();
+                renderDaysGrid();
+                showToast(`Sukses menyetor ${formatRupiah(appConfig.dailySaving)} untuk Hari ke-${nextDay.day}!`);
+            } else {
+                showToast("Selamat! Semua target hari celengan telah terisi penuh.");
+            }
+        }
+
+        // 8. BUILD SELECTOR BULAN & KARTU BULANAN
+        function buildMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            selector.innerHTML = '';
+            
+            const totalMonths = Math.ceil(appConfig.totalDays / 30);
+            
+            for (let m = 1; m <= totalMonths; m++) {
+                const opt = document.createElement('option');
+                opt.value = m;
+                opt.innerText = `Siklus Bulan ${m}`;
+                selector.appendChild(opt);
+            }
+            currentMonth = 1;
+            if (selector) {
+                selector.value = 1; // Sinkronkan nilai dropdown eksplisit
+            }
+        }
+
+        function changeMonth(monthNum) {
+            currentMonth = parseInt(monthNum);
+            renderDaysGrid();
+        }
+
+        function getDaysForMonth(monthNum) {
+            const startDay = (monthNum - 1) * 30 + 1;
+            let endDay = monthNum * 30;
+            
+            if (endDay > appConfig.totalDays || monthNum === Math.ceil(appConfig.totalDays / 30)) {
+                endDay = appConfig.totalDays;
+            }
+            return { startDay, endDay };
+        }
+
+        function renderDaysGrid() {
+            const grid = document.getElementById('days-grid');
+            grid.innerHTML = '';
+
+            // Sanitasi jika currentMonth di luar batas totalMonths setelah perubahan jumlah hari
+            const maxMonths = Math.ceil(appConfig.totalDays / 30);
+            if (currentMonth > maxMonths) {
+                currentMonth = 1;
+                const selector = document.getElementById('month-selector');
+                if (selector) selector.value = 1;
+            }
+
+            const { startDay, endDay } = getDaysForMonth(currentMonth);
+            let monthCompleted = 0;
+            let monthTotalDays = (endDay - startDay) + 1;
+
+            for (let d = startDay; d <= endDay; d++) {
+                const dayData = savingsData[d - 1];
+                if (!dayData) continue; // Pengaman agar tidak eror blank
+                
+                if (dayData.status) {
+                    monthCompleted++;
+                }
+
+                const btn = document.createElement('button');
+                btn.onclick = () => openEditModal(d - 1);
+                
+                let bgClass = "bg-cardApp border-lightApp hover:border-secondary/50";
+                let iconColor = "text-gray-300";
+                let textAmount = formatShortRupiah(dayData.targetAmount);
+
+                if (dayData.status) {
+                    bgClass = "bg-primary border-primary text-white shadow-inner";
+                    iconColor = "text-secondary";
+                    textAmount = formatShortRupiah(dayData.savedAmount);
+                }
+
+                btn.className = `${bgClass} border p-3 rounded-2xl flex flex-col items-center justify-between text-center transition transform active:scale-95 shadow-sm min-h-[95px]`;
+                btn.innerHTML = `
+                    <span class="text-[9px] uppercase font-bold tracking-wider ${dayData.status ? 'text-secondary' : 'text-gray-400'}">Hari ${dayData.day}</span>
+                    <i class="fa-solid fa-circle-check ${iconColor} text-lg my-1"></i>
+                    <span class="text-xs font-poppins font-bold ${dayData.status ? 'text-white' : 'text-primary'}">${textAmount}</span>
+                `;
+                grid.appendChild(btn);
+            }
+
+            document.getElementById('month-summary-text').innerText = `${monthCompleted} / ${monthTotalDays} Hari Terisi`;
+        }
+
+        // 9. MODAL SET MANUAL HARI
+        function openEditModal(index) {
+            activeEditingDayIndex = index;
+            const dayData = savingsData[index];
+
+            document.getElementById('modal-title').innerText = `Hari Ke-${dayData.day}`;
+            document.getElementById('modal-date').innerText = dayData.date;
+            document.getElementById('modal-amount-input').value = dayData.savedAmount > 0 ? dayData.savedAmount : dayData.targetAmount;
+            
+            activeModalStatus = dayData.status;
+            setModalStatus(dayData.status);
+
+            const modal = document.getElementById('editModal');
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('editModal');
+            modal.classList.add('hidden');
+            activeEditingDayIndex = null;
+        }
+
+        function setModalStatus(status) {
+            activeModalStatus = status;
+            const doneBtn = document.getElementById('btn-status-done');
+            const pendingBtn = document.getElementById('btn-status-pending');
+
+            if (status) {
+                doneBtn.className = "flex-1 py-2.5 rounded-xl text-xs font-bold font-poppins text-center transition flex items-center justify-center gap-1 border border-primary bg-primary text-white";
+                pendingBtn.className = "flex-1 py-2.5 rounded-xl text-xs font-bold font-poppins text-center transition flex items-center justify-center gap-1 border border-lightApp bg-lightApp/30 text-gray-400";
+            } else {
+                doneBtn.className = "flex-1 py-2.5 rounded-xl text-xs font-bold font-poppins text-center transition flex items-center justify-center gap-1 border border-lightApp bg-lightApp/30 text-gray-400";
+                pendingBtn.className = "flex-1 py-2.5 rounded-xl text-xs font-bold font-poppins text-center transition flex items-center justify-center gap-1 border border-red-500 bg-red-50 text-red-600";
+            }
+        }
+
+        function saveModalChanges() {
+            if (activeEditingDayIndex !== null) {
+                const amountInput = parseInt(document.getElementById('modal-amount-input').value) || 0;
+                
+                // INTELLIGENT FIX: Otomatis anggap Sudah Nabung jika user menginput nominal di atas 0 lalu klik Simpan
+                if (amountInput > 0 && activeModalStatus === false && savingsData[activeEditingDayIndex].savedAmount !== amountInput) {
+                    activeModalStatus = true;
+                }
+                
+                savingsData[activeEditingDayIndex].status = activeModalStatus;
+                savingsData[activeEditingDayIndex].savedAmount = activeModalStatus ? amountInput : 0;
+
+                saveToStorage();
+                updateUI();
+                renderDaysGrid();
+                closeModal();
+                showToast(`Data Hari ke-${savingsData[activeEditingDayIndex].day} sukses disimpan!`);
+            }
+        }
+
+        // 10. SIMPAN PERUBAHAN CONFIG TARGET BARU
+        function applyTargetSettings() {
+            const daily = parseInt(document.getElementById('settings-daily').value) || 0;
+            const days = parseInt(document.getElementById('settings-days').value) || 0;
+
+            if (daily <= 0 || days <= 0) {
+                showCustomAlert("Kesalahan Input", "Jumlah setoran harian dan jumlah hari harus bernilai positif.");
+                return;
+            }
+
+            showCustomConfirm(
+                "Ganti Target Celengan", 
+                `Apakah kamu yakin ingin mengganti setoran harian menjadi ${formatRupiah(daily)} selama ${days} hari? Hari yang BELUM ditandai akan otomatis menyesuaikan dengan target baru.`,
+                () => {
+                    appConfig.dailySaving = daily;
+                    appConfig.totalDays = days;
+                    appConfig.targetAmount = daily * days;
+
+                    if (isLocalStorageAvailable) {
+                        localStorage.setItem(CONFIG_KEY, JSON.stringify(appConfig));
+                    }
+
+                    adjustDataSize();
+                    buildMonthSelector();
+                    updateUI();
+                    renderDaysGrid();
+                    
+                    showToast("Target & Durasi Celengan baru berhasil dipasang!");
+                    switchTab('dashboard');
+                }
+            );
+        }
+
+        // 11. BACKUP DATA UTILITIES (EXPORT / IMPORT)
+        function exportData() {
+            if (!isLocalStorageAvailable) {
+                showToast("Penyimpanan tidak didukung dalam browser ini.");
+                return;
+            }
+            
+            const rawData = localStorage.getItem(STORAGE_KEY);
+            
+            const exportObject = {
+                config: appConfig,
+                data: savingsData,
+                theme: activeThemeId
+            };
+            
+            if (rawData) {
+                const textToCopy = JSON.stringify(exportObject);
+                const el = document.createElement('textarea');
+                el.value = textToCopy;
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+                showToast("Kode cadangan berhasil disalin!");
+            } else {
+                showToast("Belum ada data celengan yang tercatat.");
+            }
+        }
+
+        function importData() {
+            const codeInput = document.getElementById('import-text').value.trim();
+            if (codeInput === '') {
+                showCustomAlert("Input Kosong", "Silakan tempelkan kode cadangan terlebih dahulu.");
+                return;
+            }
+
+            try {
+                const parsed = JSON.parse(codeInput);
+                if (parsed.config && Array.isArray(parsed.data)) {
+                    showCustomConfirm(
+                        "Pulihkan Data Celengan",
+                        "Data celengan kamu saat ini akan diganti seluruhnya dengan data cadangan ini. Lanjutkan?",
+                        () => {
+                            appConfig = parsed.config;
+                            savingsData = parsed.data;
+                            
+                            if (isLocalStorageAvailable) {
+                                localStorage.setItem(CONFIG_KEY, JSON.stringify(appConfig));
+                                localStorage.setItem(STORAGE_KEY, JSON.stringify(savingsData));
+                                if (parsed.theme) {
+                                    localStorage.setItem(THEME_KEY, parsed.theme);
+                                }
+                            }
+                            
+                            if (parsed.theme) {
+                                applyTheme(parsed.theme);
+                            }
+
+                            // Update Input Field
+                            document.getElementById('settings-daily').value = appConfig.dailySaving;
+                            document.getElementById('settings-days').value = appConfig.totalDays;
+                            updateEstimatedTotal();
+
+                            buildMonthSelector();
+                            updateUI();
+                            renderDaysGrid();
+                            document.getElementById('import-text').value = '';
+                            showToast("Hebat! Pemulihan database selesai.");
+                        }
+                    );
+                } else {
+                    showCustomAlert("Kesalahan Format", "Format kode cadangan salah atau tidak dapat dikenali.");
+                }
+            } catch(e) {
+                showCustomAlert("Kesalahan Kode", "Kode cadangan tidak valid atau terpotong.");
+            }
+        }
+
+        function resetData() {
+            showCustomConfirm(
+                "Peringatan Format!",
+                "Tindakan ini akan menghapus seluruh catatan kemajuan menabung kamu dan mengulangnya dari hari ke-1. Apakah kamu yakin?",
+                () => {
+                    generateNewData();
+                    updateUI();
+                    renderDaysGrid();
+                    showToast("Celengan berhasil diformat kembali ke nol!");
+                }
+            );
+        }
+
+        // 12. STRUKTUR FORMATTING MATA UANG RUPIAH
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function formatShortRupiah(amount) {
+            if (amount === 0) return "Rp 0";
+            if (amount >= 1000000) {
+                return `Rp ${(amount / 1000000).toFixed(1)}jt`;
+            }
+            if (amount >= 1000) {
+                return `Rp ${amount / 1000}k`;
+            }
+            return `Rp ${amount}`;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+
